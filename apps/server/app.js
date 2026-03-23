@@ -1,4 +1,5 @@
 const express = require('express');
+const mongoose = require('mongoose');
 const rateLimit = require('express-rate-limit');
 const helmet = require('helmet');
 const mongoSanitize = require('express-mongo-sanitize');
@@ -12,6 +13,19 @@ const globalErrHandler = require('./controllers/errorController');
 const AppError = require('./utils/appError');
 const emailRoutes = require('./routes/emailRoutes');
 const outlookRoutes = require('./routes/outlookRoutes');
+
+// Database connection for Vercel/Production
+const database = process.env.DATABASE ? process.env.DATABASE.replace('<PASSWORD>', process.env.DATABASE_PASSWORD || '') : null;
+
+if (database) {
+    mongoose.connect(database).then(() => {
+        console.log('DB connection Successfully!');
+    }).catch(err => {
+        console.error('DB connection failed:', err.message);
+    });
+} else {
+    console.warn('DATABASE environment variable not found. Skipping DB connection.');
+}
 
 const app = express();
 
