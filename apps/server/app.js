@@ -65,14 +65,22 @@ app.use(hpp());
 
 
 // Routes
+app.get('/', (req, res) => res.status(200).json({ status: 'success', message: 'Snyco Server is running' }));
+app.get('/api/v1', (req, res) => res.status(200).json({ status: 'success', message: 'Snyco API v1 is active' }));
+
 app.use('/api/v1/users', userRoutes);
 app.use('/api/v1/emails', emailRoutes);
 app.use('/api/v1/auth/outlook', outlookRoutes);
 
+// Fallback routes for easier deployment (without /api/v1)
+app.use('/auth/outlook', outlookRoutes);
+app.use('/users', userRoutes);
+app.use('/emails', emailRoutes);
+
 // handle undefined Routes
 app.use('*', (req, res, next) => {
-    const err = new AppError(404, 'fail', 'undefined route');
-    next(err, req, res, next);
+    const err = new AppError(404, 'fail', `undefined route: ${req.originalUrl}`);
+    next(err);
 });
 
 app.use(globalErrHandler);
