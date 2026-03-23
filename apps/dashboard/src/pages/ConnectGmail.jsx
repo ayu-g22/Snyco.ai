@@ -242,7 +242,8 @@ const ConnectGmail = () => {
 
   const handleOutlookConnect = () => {
     setIsConnectingOutlook(true)
-    window.location.href = 'http://localhost:5000/api/v1/auth/outlook/auth'
+    const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000/api/v1';
+    window.location.href = `${apiUrl}/auth/outlook/auth`
   }
 
   const Spinner = () => (
