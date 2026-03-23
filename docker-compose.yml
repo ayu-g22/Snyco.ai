@@ -1,0 +1,36 @@
+version: '3.8'
+
+services:
+  server:
+    build:
+      context: .
+      dockerfile: apps/server/Dockerfile
+    ports:
+      - "5000:5000"
+    environment:
+      - NODE_ENV=production
+    env_file:
+      - apps/server/.env
+
+  dashboard:
+    build:
+      context: .
+      dockerfile: apps/dashboard/Dockerfile
+    ports:
+      - "3000:80"
+    
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    ports:
+      - "5174:80"
+
+  ai_agent:
+    build:
+      context: .
+      dockerfile: apps/agent/Dockerfile.ai_agent
+    ports:
+      - "8000:8000"
+    env_file:
+      - apps/.env

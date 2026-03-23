@@ -1,0 +1,14 @@
+FROM python:3.11-slim
+
+WORKDIR /app
+
+COPY apps/agent/requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Copy the ai_agent.py file
+COPY apps/agent/ai_agent.py .
+
+EXPOSE 8000
+
+# Run the FastAPI server via uvicorn
+CMD ["uvicorn", "ai_agent:app", "--host", "0.0.0.0", "--port", "8000"]

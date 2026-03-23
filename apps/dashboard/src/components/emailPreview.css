@@ -1,0 +1,40 @@
+/* Main email text container */
+.ai-reply-content {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 15px;
+  color: #ffffff;
+  line-height: 1.6;
+}
+
+/* Ensure children inherit text color */
+.ai-reply-content * {
+  color: inherit;
+}
+
+/* Paragraph spacing */
+.ai-reply-content p {
+  margin: 0 0 10px 0;
+}
+
+/* Remove bottom gap */
+.ai-reply-content p:last-child {
+  margin-bottom: 0;
+}
+
+/* Links */
+.ai-reply-content a {
+  color: #60a5fa;
+  text-decoration: underline;
+}
+
+/* Strong text */
+.ai-reply-content strong {
+  font-weight: 600;
+}
+
+/* Lists (if AI generates them) */
+.ai-reply-content ul,
+.ai-reply-content ol {
+  margin: 10px 0;
+  padding-left: 20px;
+}
